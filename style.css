@@ -1,0 +1,355 @@
+:root {
+    /* Color Palette */
+    --primary-color: #2c3e50;
+    /* Midnight Blue - Headers/Text */
+    --accent-color: #3498db;
+    /* Bright Blue - Primary Actions */
+    --danger-color: #e74c3c;
+    /* Emergency Red - Alert/Refill */
+    --success-color: #27ae60;
+    /* Medical Green - OK */
+    --warning-color: #f39c12;
+    /* Amber - Syncing */
+
+    --bg-color: #f4f6f8;
+    /* Light Grey-Blue Background */
+    --card-bg: #ffffff;
+    /* White Card */
+    --border-color: #e2e8f0;
+    /* Subtle Border */
+    --input-bg: #f8fafc;
+    /* Light Input Background */
+
+    /* Spacing & Sizing */
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Watermark (Staff of Aesculapius) */
+body::before {
+    content: "⚕";
+    /* Staff of Aesculapius */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40rem;
+    color: var(--primary-color);
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: -1;
+    font-family: "Segoe UI Symbol", "Apple Symbols", sans-serif;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.status-indicator {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.status-online {
+    background-color: var(--success-color);
+}
+
+.status-offline {
+    background-color: #95a5a6;
+}
+
+.status-syncing {
+    background-color: var(--warning-color);
+    color: #2c3e50;
+}
+
+/* Section Headers */
+h2 {
+    font-size: 1.4rem;
+    margin: 0 0 20px 0;
+    padding: 10px 15px;
+    background: linear-gradient(90deg, rgba(52, 152, 219, 0.1) 0%, transparent 100%);
+    border-left: 6px solid var(--accent-color);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+
+/* Special styling for Consumables header to stand out */
+section:nth-of-type(4) h2 {
+    /* Targeting content via order is risky, prefer class if possible, but structure is fixed */
+    border-left-color: var(--danger-color);
+    background: linear-gradient(90deg, rgba(231, 76, 60, 0.1) 0%, transparent 100%);
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-left: 12px;
+    color: white;
+    vertical-align: middle;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.required {
+    background-color: var(--danger-color);
+}
+
+.optional {
+    background-color: #95a5a6;
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: 40px;
+    background: #fff;
+    border-radius: var(--radius-md);
+}
+
+/* Input Fields */
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+input[type="text"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 18px;
+    /* Increased padding */
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1.2rem;
+    /* Increased font size */
+    background-color: var(--input-bg);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+    font-family: inherit;
+    color: var(--primary-color);
+    cursor: pointer;
+    appearance: none;
+    /* Custom arrow will be needed or just let browser handle */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%232c3e50%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px top 50%;
+    background-size: 16px auto;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.15);
+    background-color: #fff;
+}
+
+/* Inspection Items */
+.inspection-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.inspection-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: var(--input-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s;
+}
+
+.inspection-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: #cbd5e1;
+}
+
+.inspection-item .label {
+    font-weight: 700;
+    font-size: 1.05rem;
+    flex: 1;
+    margin-right: 20px;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-check {
+    padding: 12px 24px;
+    min-width: 90px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #64748b;
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-check:hover {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+/* Active States */
+.btn-check.active {
+    transform: scale(1.05);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Color Coding for Active Buttons */
+
+/* Default OK / Green */
+.btn-check[data-value="OK"].active,
+.btn-check[data-value="良好"].active,
+.btn-check[data-value="異常なし"].active {
+    background-color: var(--success-color);
+}
+
+/* Warning / Red */
+.btn-check[data-value="要整備"].active,
+.btn-check[data-value="要補充"].active,
+.btn-check[data-value="要充填"].active {
+    background-color: var(--danger-color);
+}
+
+/* Blue Options (Vehicle, Gasoline) */
+.inspection-item[data-name="vehicleNo"] .btn-check.active,
+.inspection-item[data-name="gasoline"] .btn-check.active {
+    background-color: var(--accent-color);
+}
+
+/* Submit Button */
+.form-actions {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%);
+    color: white;
+    border: none;
+    padding: 20px 60px;
+    font-size: 1.3rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 800;
+    box-shadow: 0 10px 20px rgba(44, 62, 80, 0.3);
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 400px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(44, 62, 80, 0.4);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    .inspection-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .inspection-item .label {
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+
+    .button-group {
+        width: 100%;
+    }
+
+    .btn-check {
+        flex: 1;
+        padding: 14px;
+    }
+}

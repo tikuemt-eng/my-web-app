@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>救急車点検アプリ</title>
+    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>救急車点検報告</h1>
+            <div id="networkStatus" class="status-indicator">Online</div>
+        </header>
+
+        <form id="inspectionForm">
+            <!-- 1. 日付の自動化 -->
+            <section class="form-group">
+                <label for="inspectionDate">点検日</label>
+                <input type="date" id="inspectionDate" name="inspectionDate" readonly>
+            </section>
+
+            <!-- 1.5 車両選択 -->
+            <section class="form-section">
+                <h2>車両選択 <span class="required badge">必須</span></h2>
+                <div class="inspection-item" data-name="vehicleNo">
+                    <span class="label">点検車両</span>
+                    <div class="button-group">
+                        <button type="button" class="btn-check" data-value="1号車">1号車</button>
+                        <button type="button" class="btn-check" data-value="2号車">2号車</button>
+                    </div>
+                    <input type="hidden" name="vehicleNo" required>
+                </div>
+            </section>
+
+            <!-- 2. 点検者の必須設定 -->
+            <section class="form-section">
+                <h2>点検者</h2>
+
+                <div class="form-group">
+                    <label for="inspector1">点検者1 <span class="required badge">必須</span></label>
+                    <select id="inspector1" name="inspector1" required>
+                        <option value="" disabled selected>選択してください</option>
+                        <option value="竹花一希">竹花一希</option>
+                        <option value="関口大輝">関口大輝</option>
+                        <option value="飯島陽来">飯島陽来</option>
+                        <option value="大久保陽太">大久保陽太</option>
+                        <option value="田村匠">田村匠</option>
+                        <option value="杉原大樹">杉原大樹</option>
+                        <option value="鈴木海宥">鈴木海宥</option>
+                        <option value="阿部広心">阿部広心</option>
+                        <option value="菊池勇志">菊池勇志</option>
+                        <option value="齋藤颯太">齋藤颯太</option>
+                        <option value="山田隆生">山田隆生</option>
+                        <option value="大森暁海">大森暁海</option>
+                        <option value="羽生廉">羽生廉</option>
+                        <option value="山崎澪也">山崎澪也</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="inspector2">点検者2 <span class="required badge">必須</span></label>
+                    <select id="inspector2" name="inspector2" required>
+                        <option value="" disabled selected>選択してください</option>
+                        <option value="竹花一希">竹花一希</option>
+                        <option value="関口大輝">関口大輝</option>
+                        <option value="飯島陽来">飯島陽来</option>
+                        <option value="大久保陽太">大久保陽太</option>
+                        <option value="田村匠">田村匠</option>
+                        <option value="杉原大樹">杉原大樹</option>
+                        <option value="鈴木海宥">鈴木海宥</option>
+                        <option value="阿部広心">阿部広心</option>
+                        <option value="菊池勇志">菊池勇志</option>
+                        <option value="齋藤颯太">齋藤颯太</option>
+                        <option value="山田隆生">山田隆生</option>
+                        <option value="大森暁海">大森暁海</option>
+                        <option value="羽生廉">羽生廉</option>
+                        <option value="山崎澪也">山崎澪也</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="inspector3">点検者3 <span class="optional badge">任意</span></label>
+                    <select id="inspector3" name="inspector3">
+                        <option value="" selected>選択なし</option>
+                        <option value="竹花一希">竹花一希</option>
+                        <option value="関口大輝">関口大輝</option>
+                        <option value="飯島陽来">飯島陽来</option>
+                        <option value="大久保陽太">大久保陽太</option>
+                        <option value="田村匠">田村匠</option>
+                        <option value="杉原大樹">杉原大樹</option>
+                        <option value="鈴木海宥">鈴木海宥</option>
+                        <option value="阿部広心">阿部広心</option>
+                        <option value="菊池勇志">菊池勇志</option>
+                        <option value="齋藤颯太">齋藤颯太</option>
+                        <option value="山田隆生">山田隆生</option>
+                        <option value="大森暁海">大森暁海</option>
+                        <option value="羽生廉">羽生廉</option>
+                        <option value="山崎澪也">山崎澪也</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- 3. 選択ボタン（ボタン形式）の設定 -->
+            <section class="form-section">
+                <h2>車両点検項目</h2>
+
+                <div class="inspection-items">
+                    <!-- Template for inspection items -->
+                    <div class="inspection-item" data-name="brake">
+                        <span class="label">ブレーキ</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="brake" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="parkingBrake">
+                        <span class="label">駐車ブレーキ</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="parkingBrake" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="engine">
+                        <span class="label">エンジン</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="engine" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="tires">
+                        <span class="label">タイヤ</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="tires" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="lights">
+                        <span class="label">灯火類</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="lights" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="blinker">
+                        <span class="label">ウインカー</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="blinker" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="lenses">
+                        <span class="label">レンズ類</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="lenses" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="siren">
+                        <span class="label">サイレン・赤色灯</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="siren" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="cabinLights">
+                        <span class="label">車内照明灯</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="cabinLights" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="equipment">
+                        <span class="label">資機材積載状態</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要整備">要整備</button>
+                        </div>
+                        <input type="hidden" name="equipment" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3.5 消耗品（追加） -->
+            <section class="form-section">
+                <h2>消耗品</h2>
+                <div class="inspection-items">
+                    <div class="inspection-item" data-name="oxygenMask">
+                        <span class="label">酸素マスク各種</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要補充">要補充</button>
+                        </div>
+                        <input type="hidden" name="oxygenMask" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="ecgSticker">
+                        <span class="label">心電図シール</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要補充">要補充</button>
+                        </div>
+                        <input type="hidden" name="ecgSticker" required>
+                    </div>
+
+                    <div class="inspection-item" data-name="oxygenPressure">
+                        <span class="label">酸素ボンベ残圧確認</span>
+                        <div class="button-group">
+                            <button type="button" class="btn-check" data-value="OK">OK</button>
+                            <button type="button" class="btn-check" data-value="要充填">要充填</button>
+                        </div>
+                        <input type="hidden" name="oxygenPressure" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ガソリン残量の設定 -->
+            <section class="form-section">
+                <h2>ガソリン残量</h2>
+                <div class="inspection-item" data-name="gasoline">
+                    <span class="label">残量確認</span>
+                    <div class="button-group">
+                        <button type="button" class="btn-check" data-value="2/3以上">2/3以上</button>
+                        <button type="button" class="btn-check" data-value="2/3未満">2/3未満</button>
+                    </div>
+                    <input type="hidden" name="gasoline" required>
+                </div>
+            </section>
+
+            <!-- 5. 備考欄の設定 -->
+            <section class="form-section">
+                <h2>備考</h2>
+                <div class="form-group">
+                    <textarea id="remarks" name="remarks" rows="5" placeholder="特記事項があれば入力してください"></textarea>
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">保存する</button>
+            </div>
+        </form>
+    </div>
+    <script src="js/script.js?v=2"></script>
+</body>
+
+</html>
